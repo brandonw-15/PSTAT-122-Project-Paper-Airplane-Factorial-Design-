@@ -1,0 +1,448 @@
+---
+title: "122 - Final Project"
+author: "Brandon Wong II"
+date: "2025-02-24"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# **Introduction**
+
+An airplanes stability and flight performance are determined on various factors, most significantly, by the distribution of mass across the airplanes structure. One of the key parameters in airplane design is the "desirable center of gravity (CG) range" which directly influences an aircrafts longitudinal, lateral, and directional stability and controllability (Sadraey 1, 2009). According to Huguet, "The position of the center of gravity has a preponderating influence on the longitudinal stability of an airplane in flight" (Huguet 1, 1921). More specifically, Niles states that as a general rule of thumb, "the center of gravity of an airplane should be located between 25 and 33 percent of wing chord behind the leading edge, to obtain proper balance and stability" (Niles 326, 1924). These principles do not only apply to actual aircrafts but also to smaller models capable of flight such as javelins, RC planes, and in our case paper airplanes in which a change in CG can significantly change the behavior of flight.
+
+When adding more mass to different locations of an airplane, we can shift the center of gravity and as stated above, this will greatly effect the stability and therefore flight of the plane. If more mass is placed at of the front of the plane, then the CG will shift forward as well. This forward CG influences the airplanes contrallability (Sadraey 1, 2009). Research shows that while stability is ensured it is actually more of a hindrance than a benefit. This frontward CG causes an excess amount of stability at "small angles" (small tilt upwards/downwards) and at "large angles of attack" (large tilt upward/downward) the plane is difficult to control and has a severe lack of maneuverability. Specifically when tilted upwards, it cannot reach its designed height, and when tilted downward it will nosedive unless corrected by the pilot (Huguet 7, 1921). We can also look at the converse of this, when more mass is placed towards the rear of the plane. This aft placement of CG primarily has an effect on the airplanes longitudinal and directional stability (Sadraey 1, 2009). Due to this, a slight tilt upward causes the plane to be tail heavy, and a slight tilt downward causes the plane to be nose heavy. (Huguet 9, 1921).
+
+Our study aims to investigate whether the placement of small weights (paperclips) on 3 different areas, front, middle, and rear of a paper airplane has a significant affect on its flight distance. Through observing the various combinations of paperclip placements, we seek to understand how the shifts in the airplanes CG from these different paper clip placements impacts the planes stability and therefore flight performance (distance traveled).
+
+By looking at these different combinations of paperclips and their effects on a paper airplanes flight, our study serves to provide deeper insight into the principles of an airplanes stability through a controlled experiment. Understanding how changes in the placement of paperclips influences the flight distance of paper airplanes allows us draw more inferences and conclusions on the effect of weight distribution and CG on flight stability which can then be applied to actual aircraft.
+
+# **Methods**
+
+In this experiment I collected my data by first laying out two twelve foot tape measures. The setup I went for was marking my throwing point with a stick (as seen in the photos below) and then moving about 8 inches forward and laying out the first tape measure. The reason I made a gap from where the first tape measure starts and my throwing point is to account for my arm stretching out to throw the paper air plane, which is roughly 8 inches, as to not get an overestimate of the distance I threw them. I then started the second tape measure at about the 140 inch mark of the first tape measure so I did not have a gap between where the first tape ended and the second started. Since the day I chose to do this on was slightly windy, I taped down the tape measure to ensure they wouldn't move and need to be readjusted.
+
+```{r, out.width="50%"}
+knitr::include_graphics("IMG_0164.jpg")
+```
+
+Once I set up my distance measurement, it was time to move on to actually throwing them. My project included three factors, each with two levels. The three factors were the placement of a paperclip in which they could be placed at the front, middle, or rear of the paper airplane. How I placed the paper clips on the paper plane can be seen in the image below. The levels of each factor was yes (1) or no (0) which indicated whether or not the paperclip was placed in that spot (front, middle, rear) or not. As such, this meant for each replicate I had 8 different observations (the various combinations of paperclip placements). For my experiment, I ended up doing 10 replications which meant I threw the paper airplane 80 times.
+
+```{r, out.width="50%"}
+knitr::include_graphics("IMG_0167.jpg")
+```
+
+Aside from the obvious tape measures, how I measured the distance was simple. In order to keep it fair, I decided to measure the plane from where it finally landed. Although this might be slightly counterproductive for the experiment (as I'm trying to measure plane flight distance not flight AND slight distance) I decided this would be for the best as when doing my pilot study I could not accurately and consistently determine exactly where the plane first landed on my own. If I had a partner to do this I would have most definitely used where they first landed but since I was on my own I decided this was for the best. With this said, I ended up taking the measurement of the distance where the furthest back point of the paper plane lied. On top of this, it was not every time that the planes would fall close enough to the tape for me to eyeball where the back end of the plane was, so I used a sort of wooden board each time to more accurately gauge the distance of the plane as seen in the photo below. All of my distances were recorded in inches in order to keep things consistent.
+
+```{r, out.width="50%"}
+knitr::include_graphics("IMG_0165.jpg")
+```
+
+For my statistical analysis, I used a $2^3$ factorial design in which my three independent factors were the placement of the paperclip at the front, middle, and rear and the two levels were "yes" or "no" indicating whether the paperclip was on that position or not. With this set up I had 8 possible combinations of paperclip placements which represented 1 replicate. As said previously, I replicated this 10 times for a total of 80 total observations or 10 observations at each combination.
+
+To analyze the effect of each of these factors on the distance the paper plane traveled, I used a multiple linear regression model.
+
+The model used for my analysis looked something like this:
+
+$$Y = \beta_{0} + \beta_{1}x_1 + \beta_{2}x_2 + \beta_{3}x_3 + \beta_{4}x_1x_2 + \beta_{5}x_1x_3 + \beta_{6}x_2x_3 + \beta_{7}x_1x_2x_3$$ Where:
+
+$\beta_{0}$ = is the intercept, which is the expected flight distance of the paper plane with no paper clips on it
+
+$\beta_{1}$ = is the effect (change in distance) of placing the paperclip at the front of the paper plane
+
+$\beta_{2}$ = is the effect of placing the paper clip on the middle of the paper plane
+
+$\beta_{3}$ = is the effect of placing the paper clip on the rear of the paper plane
+
+$\beta_{4}$ = interaction effect between placing paper clip on the front and middle of the paper plane
+
+$\beta_{5}$ = interaction effect between placing paper clip on the front and rear of the paper plane
+
+$\beta_{6}$ = interaction effect between placing paper clip on the middle and rear of the paper plane
+
+$\beta_{7}$ = interaction effect between placing paper clip on the front, middle, and rear the of paper plane
+
+$x_1$ = indicator variable for when paper clip is placed on the front (1 for it is, 0 for it isn't)
+
+$x_2$ = indicator variable for when paper clip is placed on the middle (1 for it is, 0 for it isn't)
+
+$x_3$ = indicator variable for when paper clip is placed on the rear (1 for it is, 0 for it isn't)
+
+The reason for choosing multiple linear regression was because it allowed for me to be able to get an estimate for the impact of each individual factor as well as the impact of their interaction. On top of this, the multiple linear regression model returned to me each factors individual p-value as well as the F-statistic and overall p-value for the data so I can determine whether any of these factors had an impact and ultimately deduce which ones specifically had a statistically significant impact.
+
+This model did include some assumptions that needed to be met in order for it to be accurate. Firstly the data needed to be approximately normal, however, this should not be too much of a concern due to the sample size testing I did (which will be seen in the results section). The second assumption is that there is no structure to the data, this one should also not be of concern as I was throwing the paper airplanes with a relatively consistent throw. The only concern for this assumption would be the wind level when i conducted my experiment as i had previously said it was a windy day so as such the wind could have picked up or decreased along the time I was conducted in the experiment which could cause some kind of structure (increase or decrease in the data) depending on the wind level, however I made sure to not throw when I noticed the wind picking up so it should be relatively fine. The last assumption of this model is equal variances. This could have been broken for a number of reasons like inconsistent throwing, inconsistent measurement, or even the wind conditions. But like I said previously, I tried to reduce these effects on variability through throwing as similar as I could, using the wooden board to accurately measure where the plane landed, and not throw when the wind was picking up. So, because of this the equal variance assumption should not have been broken.
+
+When collecting my data, there was not too many technical issues. My main issue was what I have continuously been restating that there was a slight breeze/wind that was present on the day in which I was collecting my data. But as I've said before, I tried to remedy this through whenever I noticed the breeze picking up, mostly by the sway of the grass in the back from the images above, I halted my throws and waited for it to die down before continuing. As such I reduced the effect this issue had as much as I could on my experiment. Another technical issue that I faced was that the paperclips would fall off when I threw them, in which I simply just re-did the throw with the paperclip on more securely. This did not happen many times at all, I believe it only happened about 1 or 2 times so it was not a primary concern. The other technical issue I faced was that in some of my throws the plane would veer off too far to the left or right and the fence or the wall. When this happened I just re-did the throw again like i did when the paperclip would fall off. This also did not happen too many manys, probably around 3-4 times which was more than the paperclip falling off. Overall I did not have too many technical issues that would greatly effect the results of my data collection. The only main concenr was the wind, however I believe the solution I implemented was a sufficient remedy for it.
+
+# **Results**
+
+```{r}
+library(readxl)
+library(knitr)
+library(ggplot2)
+```
+
+## Sample Size Calculation
+
+### Pilot Study and Coefficient Estimations
+
+```{r}
+pilotstudy <- read_excel("pilotstudy.xlsx")
+
+pilot_lm <- lm(distance ~ front + middle + rear + front*middle + front*rear + middle*rear + front*middle*rear, data=pilotstudy)
+
+coef_summary <- summary(pilot_lm)$coefficients
+
+coef_df <- data.frame(
+  Term = rownames(coef_summary),
+  estimate = coef_summary[, "Estimate"],
+  std_Error = coef_summary[, "Std. Error"],
+  row.names = NULL
+)
+
+kable(coef_df, digits = 4, caption = "Regression Coefficients and Standard Errors")
+
+```
+
+In order to do my sample size calculations, I needed to perform my own pilot study. In my pilot study I did my experiment using 2 replicates and then ran the linear model on this data in order to get an estimated value for each of the predictor coefficients and their respective standard error. The table above shows the values estimated values and their standard errors respectively.
+
+
+### Power Level Estimation Graph
+
+```{r, cache=TRUE}
+source("power_factorial_23.R")
+
+# Original Effect Size (No Changes)
+beta_mean1 <- coef_df$estimate
+beta_se <- coef_df$std_Error
+
+# Medium Changes to Effect Size
+beta_mean2 <- beta_mean1
+beta_mean2[beta_mean2 == -92.5] <- -55.5
+beta_mean2[beta_mean2 == 65.25] <- 39.15
+beta_mean2[beta_mean2 == 75.25] <- 45.15
+
+
+# Large Changes to Effect Size
+beta_mean3 <- beta_mean1
+beta_mean3[beta_mean3 == -92.5] <- -18.5
+beta_mean3[beta_mean3 == 65.25] <- 13.05
+beta_mean3[beta_mean3 == 75.25] <- 15.05
+
+
+replicates <- 2:10
+
+power1 <- NA
+for(i in 1:length(replicates)){
+  power1[i] <- power_factorial_23(beta_mean1, beta_se, replicates[i])
+}
+
+power2 <- NA
+for(i in 1:length(replicates)){
+  power2[i] <- power_factorial_23(beta_mean2, beta_se, replicates[i])
+}
+
+power3 <- NA
+for(i in 1:length(replicates)){
+  power3[i] <- power_factorial_23(beta_mean3, beta_se, replicates[i])
+}
+
+power_df <- data.frame(
+  replicates = rep(replicates, 3),
+  power = c(power1, power2, power3),
+  changes = rep(c("No Change", "Medium Changes", "Large Changes"), each = length(replicates))
+)
+
+# Plot with multiple lines
+theme_update(text = element_text(size = 15))
+
+ggplot(data=power_df, aes(x=replicates, y=power, color=changes, group=changes)) +
+  geom_point() + geom_line() +
+  labs(title="Power Analysis with Changed Effect Sizes",
+       x="Replicates",
+       y="Power Level",
+       color="Change Level")
+```
+
+This is my estimated power graph at different replications, starting from 2 replicates to 10 replicates. On this graph there are 3 different lines which correlate to the level of changes I made to the 3 most extreme values of coefficients estimates. These values being -92.5 for the rear factor estimate, 65.25 for the interaction term of the front and rear factors, and then 75.25 for the interaction term for front, middle, and rear factors. The blue line represents the power estimates when I made no changes to these values in which we reach the max power level after 6 replicates. The green line represents the power estimates when I made medium changes to the values, which means I brought the values closer to 0 by 40% of their value, in which we get a max power level at 8 replicates. The red line represents the power estimates when I made large changes to the values, which means I brought the values closer to 0 by 80% of their value, in which we get a max power level at 10 replicates. As such I chose to do 10 replicates for my study in order to get the highest power level at all the different changes in effect size which means I would have a sample size of about 80.
+
+## Graphical Representations of Experimental Data
+
+```{r}
+# Importing my Experiment Data
+distdata <- read_excel("distancedata.xlsx")
+
+distdata$front <- as.factor(distdata$front)
+distdata$middle <- as.factor(distdata$middle)
+distdata$rear <- as.factor(distdata$rear)
+
+# Graph #1
+ggplot(data=distdata, mapping=aes(x=front, y=distance, color=middle)) +
+  geom_jitter(width=0.08, height=0) +
+  facet_grid(cols = vars(rear), 
+             labeller=labeller(rear = c("0" = "Not On Rear",
+                                     "1" = "On Rear"))) +
+  ggtitle("Distance Travelled (in inches) Based on Paperclip Placement") +
+  scale_x_discrete(name="On Front", labels=c("No", "Yes")) +
+  scale_color_discrete(name="On Middle", labels=c("No", "Yes"))
+
+
+# Graph #2
+ggplot(data=distdata, mapping=aes(x=front, y=distance)) +
+  geom_jitter(width=0.08, height=0) +
+  facet_grid((middle ~ rear),
+             labeller=labeller(middle = c("0" = "Not On Middle", "1" = "On Middle"),
+                               rear = c("0" = "Not On Rear", "1" = "On Rear"))) +
+  ggtitle("Distance Travelled (in inches) Based on Paperclip Placement") +
+  scale_x_discrete(name="On Front", labels=c("No", "Yes"))
+```
+
+Looking at these graphs we can see that when the paper clip is placed on the front of the plane on average it tends to fly further than if the paper clip is not placed on the front. This is the case in seemingly all the examples except for an outlier in the section when there is no paperclip placed on the plane at all. This graph also suggests to us that the worst flight distance is when there is no paperclip on the front and there is a paperclip on the rear with no regards to whether or not the paperclip is placed in the middle or not. This makes sense as if there is no counterbalance to the paperclip being in the back, then it will have a more weight in the back and increase its drag therefore decreasing its forward momentum. From these graphs we can also say that whether the paperclip is placed in the middle or not does not significantly change the distance the plane will fly as in each case the distributions of distances seem to be relatively the same, suggesting that only the front and rear placement of paperclips actually have an effect on the distance traveled.
+
+## Statistical Analysis of Experimental Data
+
+```{r}
+model1 <- lm(distance ~ front*middle*rear, data=distdata)
+
+output <- signif(summary(model1)$coefficients, 4)
+output[,] <- as.character(output[,])
+
+kable(output, caption = "Individual Effects Summary Output")
+
+f <- summary(model1)$fstatistic
+p_value <- pf(f[1], df1 = f[2], df2 = f[3], lower.tail = FALSE)
+
+f_test_results <- data.frame(
+  Statistic = c("F-Statistic", "Numerator DF", "Denominator DF", "P-Value"),
+  Value = c(f[1], f[2], f[3], format(p_value, digits = 10))
+)
+
+kable(f_test_results, col.names = c("Statistic", "Value"), caption = "F-Test Results")
+```
+
+Looking at out results, we get an F value of 9.546 with an overall p-value of about 2.479 x $10^{-8}$. At a significance level of $\alpha$ = 0.05, since our p-value is significantly less than our significance level, we can reject our null hypothesis and conclude that some combination of our factors, the placement of paperclips (front, middle, and rear), has some sort of impact on the distance the paper airplane travels.
+
+Going further we can look at the individual effects of each factor and whether they were significant or not at a Bonferroni-adjusted significance level of about 0.007.
+
+The **intercept** estimate is 124.4 inches which is our reference level, or the baseline distance the paper plane travels when there is no paperclips placed on it. This estimate has a p-value of 4.34 x $10^{-14}$ which is significantly smaller than 0.007 which suggests to us this estimate is highly significant.
+
+The next estimate is **front1** which is estimated to be 33.30. This estimate tells us that when a paperclip is placed on the front, the distance the paper plane travels is increased on average by 33.3 inches. The p-value for this estimate is 0.08 which is above our Bonferroni-adjusted level which tells us that the evidence for this being true is not very strong. Since the p-value is not significantly larger than the adjusted level we can think that is might increase the distance but we do not have enough evidence to conclude that it does for sure.
+
+**middle1** is estimated to be 10.80 which would tell us that when a paperclip is placed in the middle, the distance the paper plane will travel is increased by 10.8 inches. However, the p-value for this is 0.567 which is very large and tells us that there actually is no statistically significant evidence to conclude that this placement has any effect on the distance travelled. From this we can assume that the estimated value of 10.8 could be due to chance.
+
+The **rear1** factor is estimated to be -53.60 with a p-value of 0.00564. This p-value is smaller than our Bonferroni-adjusted significance level of 0.007 which tells us that there is strong evidence to conclude that placing a paper clip on the rear of the paper airplane decreases the distance the plane will fly by about 53.6 inches.
+
+The interaction term between **front1 and middle1** results in a p-value of 0.833 which is very large. This tells us that placing a paperclip on the front and middle has no significant effect on the distance the paper plane will travel.
+
+The interaction term between **front1 and rear1** gives a p-value of 0.029 and is estimated to be 59.1. This p-value is relatively small but not smaller than our Bonferroni-adjusted significance level which tells us that the placement of a paperclip on the front and rear might result in an increase of distance travelled by 59.1 inches but there is not highly significant evidence this is true.
+
+The interaction term between **middle1 and rear1** gives a p-value of 0.901 which is very large. What this tells us is that placing a paperclip on the middle and the rear does not have any significant effect on the distance the paper airplane will travel.
+
+The interaction term of **front1, middle1, and rear1** gives a p-value of 0.945 which is very large. This tells us that placing a paperclip on the front, middle, and rear also has no significant effect on how far the paper airplane will travel.
+
+Overall, we only get 2 statistically significant pieces of evidence from our study at the Bonferroni-adjusted significance level. These are the estimate of the intercept of 124.4 inches, which is the average distance the paper airplane will fly with no paperclips, and the rear1 estimate of -53.5 which tells us that placing a paperclip on the rear of a paper airplane will result in a decrease in the distance traveled. This lines up with my conclusions from the graphs above, as from the data we can see that in all cases, placing the paperclip on the rear resulted in the lowest distances traveled. Some of my other conclusions from those graphs are also reflected here, such as paperclip placement in middle has no seeming effect and the front paperclip increases distance, although for the latter one, it is not exactly true at the Bonferroni-adjusted significance level, but the p-value is relatively small so it could be true.
+
+## Model Checking
+
+### Checking Normality of Data
+
+```{r}
+hist(model1$residuals, xlab="residuals", main="Paperplane Distance Traveled Residuals")
+
+qqnorm(model1$residuals)
+qqline(model1$residuals)
+
+shapiro.test(model1$residuals)
+```
+
+Looking at the first graph, we can see that it roughly follows a bell curve with a slight skew on the right side. From the second graph we can see that most of the points are on or at the normality line aside from some points on the right end. These points are likely enough to mess up our assumption of normality of our data. From our Shapiro-Wilk test we get a p-value of 0.02668 which means that we will reject our null hypothesis to conclude that our data is NOT normally distributed. So despite most of our datapoints looking to follow normality, the few outliers at the endpoints are enough for our Shapiro-Wilk test to say that the data is not normal. Despite this conclusion I feel that enough of a majority of our points follow the normality line to say that our data is normal enough as only a few points from our 80 observations stray off of the line. These datapoints are likely just random outliers than could have been effected the breeze I was experiencing when throwing the planes causing the planes to travel further and as such effecting the normality of my data. As such, to confirm this I will perform a permutation test later. 
+
+### Checking Structure of Data
+
+```{r}
+x <- 1:length(model1$residuals)
+plot(model1$residuals ~ x, ylab="residuals", cex.lab=2,
+     main="Residuals vs. order of data collection", cex.main=2)
+```
+
+Looking at this graph, we can see that there is no seeming structure to our data across the time I collected it. As such there is no concerns about the structure of the data from what we are able to see.
+
+### Checking Equal Variance of Data
+
+```{r}
+plot(model1$residuals ~ model1$fitted.values,
+     xlab="fitted values", ylab="residuals", cex.lab=2,
+     main="Residuals vs. fitted values", cex.main=2)
+```
+
+From this graph we can see that the residuals are spread out at different fitted values, but do not have any specific structure to their spread. We can also see slight variability of the residuals but this is not changing depending on the increase or decrease in fitted values, maybe an increase when fitted values increase but not a significant amount. As such our assumption for equal variance could be questioned but overall is not really broken.
+
+## Permutation Test
+
+Since my assumption for normality was broken in my linear model. I will perform a permutation test to test the accuracy of my linear model.
+
+### Overall Permutation Test
+
+```{r, cache=TRUE}
+set.seed(3122025)
+
+perm_f <- NA
+reps <- 20000
+
+for (i in 1:reps){
+  perm_data <- distdata
+  perm_data$distance <- sample(perm_data$distance)
+  
+  perm_model <- lm(distance ~ front*middle*rear, data = perm_data)
+  perm_f[i] <- summary(perm_model)$fstatistic[1]
+}
+
+# Find F value for actual data
+model1 <- lm(distance ~ front*middle*rear, data = distdata)
+f_val <- summary(model1)$fstatistic[1]
+
+# Find proportion of perm_f that is at least as extreme
+
+p_val1 <- sum(perm_f >= f_val)/reps
+
+ovr_perm <- data.frame(
+  Statistic = "Overall P-Value",
+  Value = p_val1
+)
+
+# Display the table using kable
+kable(ovr_perm, col.names = c("Statistic", "P-Value"), caption = "Overall Permutation Test P-value")
+```
+
+Our overall permutation test p-value we got after doing 20000 reps was found to be 0. The p-value from running the linear model is 2.479 x $10^{-8}$ which is very close to 0. If I were to run more reps, probably around a million or so, I would likely end up getting a p-value very similar to the one I found when running my linear model. Regardless, at 20000 reps the p-value is 0 and as such we have sufficient evidence to conclude the same as I did using the linear models p-value, that at least one of the factors, front, middle, rear, or their interactions, have a significant impact on flight distance. Since the permutation test and linear model give similar p-values we can see that the broken normality assumption does not have an effect on our overall p-value. 
+
+### Individual Effects Permutation Test
+
+```{r, cache=TRUE}
+set.seed(3122025)
+reps <- 20000
+
+# Front Factor
+perm_t2 <- NA
+
+for (i in 1:reps){
+  perm_data <- distdata
+  perm_data$distance <- sample(perm_data$distance)
+  perm_model <- lm(distance ~ front*middle*rear, data = perm_data)
+  
+  perm_t2[i] <- summary(perm_model)$coefficients[2,3]
+}
+
+p_val2 <- sum(abs(perm_t2) >= abs(summary(model1)$coefficients[2,3])) / reps
+
+# Middle Factor
+perm_t3 <- NA
+
+for (i in 1:reps){
+  perm_data <- distdata
+  perm_data$distance <- sample(perm_data$distance)
+  perm_model <- lm(distance ~ front*middle*rear, data = perm_data)
+  
+  perm_t3[i] <- summary(perm_model)$coefficients[3,3]
+}
+
+p_val3 <- sum(abs(perm_t3) >= abs(summary(model1)$coefficients[3,3])) / reps
+
+# Rear Factor
+perm_t4 <- NA
+
+for (i in 1:reps){
+  perm_data <- distdata
+  perm_data$distance <- sample(perm_data$distance)
+  perm_model <- lm(distance ~ front*middle*rear, data = perm_data)
+  
+  perm_t4[i] <- summary(perm_model)$coefficients[4,3]
+}
+
+p_val4 <- sum(abs(perm_t4) >= abs(summary(model1)$coefficients[4,3])) / reps
+
+# Front:Middle Factor
+perm_t5 <- NA
+
+for (i in 1:reps){
+  perm_data <- distdata
+  perm_data$distance <- sample(perm_data$distance)
+  perm_model <- lm(distance ~ front*middle*rear, data = perm_data)
+  
+  perm_t5[i] <- summary(perm_model)$coefficients[5,3]
+}
+
+p_val5 <- sum(abs(perm_t5) >= abs(summary(model1)$coefficients[5,3])) / reps
+
+# Front:Rear Factor
+perm_t6 <- NA
+
+for (i in 1:reps){
+  perm_data <- distdata
+  perm_data$distance <- sample(perm_data$distance)
+  perm_model <- lm(distance ~ front*middle*rear, data = perm_data)
+  
+  perm_t6[i] <- summary(perm_model)$coefficients[6,3]
+}
+
+p_val6 <- sum(abs(perm_t6) >= abs(summary(model1)$coefficients[6,3])) / reps
+
+# Middle:Rear Factor
+perm_t7 <- NA
+
+for (i in 1:reps){
+  perm_data <- distdata
+  perm_data$distance <- sample(perm_data$distance)
+  perm_model <- lm(distance ~ front*middle*rear, data = perm_data)
+  
+  perm_t7[i] <- summary(perm_model)$coefficients[7,3]
+}
+
+p_val7 <- sum(abs(perm_t7) >= abs(summary(model1)$coefficients[7,3])) / reps
+
+# Front:Middle:Rear Factor
+perm_t8 <- NA
+
+for (i in 1:reps){
+  perm_data <- distdata
+  perm_data$distance <- sample(perm_data$distance)
+  perm_model <- lm(distance ~ front*middle*rear, data = perm_data)
+  
+  perm_t8[i] <- summary(perm_model)$coefficients[8,3]
+}
+
+p_val8 <- sum(abs(perm_t8) >= abs(summary(model1)$coefficients[8,3])) / reps
+
+all_perm <- data.frame(
+  Factor = c("Front", "Middle", "Rear", 
+             "Front:Middle", "Front:Rear", "Middle:Rear", "Front:Middle:Rear"),
+  P_Value = c(p_val2, p_val3, p_val4, 
+                    p_val5, p_val6, p_val7, p_val8)
+)
+
+kable(all_perm, col.names = c("Factor", "P-Value"), caption = "Individual Effect Permutation Test P-Values")
+
+```
+
+Looking at these p-values, we can see that they are very similar to the p-values we get from running the linear model. In most cases, we can see that there is actually very little variation between the values. The greatest variation we get is in the p-values for the Middle:Rear factor which for the permutation test is 0.90260 and the linear model is 0.9015 which gives the largest variation of 0.0011. Since the permutation test p-values and linear model p-values are very similar for the Overall and Individual Effects then we can say that despite our normality assumption being broken for the linear mode, the p-values are likely accurate and the conclusions we got from the linear model can be taken as true. 
+
+# **Discussion**
+
+My study aimed to show how various placements of paperclips on a paper airplane affected its flight distance due to the altering of its CG. My statistical analysis revealed to us that placing a paper clip on the rear of the paper plane caused a significant decrease in flight distance and that other placements on the front or middle did not have any statistically significant impact on flight distance at the Bonferroni-adjusted significance level. My study also showed that the interaction between these placements also did not have any statistically significant evidence of impact on flight distance of their combined effects. 
+
+The most significant finding of this experiment was that the placement of a paperclip on the rear of the paper airplane resulted in a decrease of almost 54 inches. This finding lines up with our principles of flight stability in that a rear placed CG causes an unstable equilibrium and as a result causes either rear or nose heavy instability (Huguet 9, 1921). Another important finding of this experiment was that the placement of a paperclip in the middle had a p-value of 0.567 which tells us that this placement had a largely statistically insignificant impact on flight distance. This also lines up with the principles of flight stability as introducing a paperclip in the middle does not largely change or shift the airplanes CG and as such has no profound impact on the stability of flight which would cause the paperplane to flight further or shorter. 
+
+An interesting thing to consider is the result of placing a paperclip on the front. My analysis showed that placing a paperclip on the front would result in an increase in flight distance of about 33 inches which at the Bonferroni-Adjusted significance level was said to be not statistically significant. However the p-value here was 0.08 which is relatively small and we know that the Bonferroni-Adjusted level is conservative so there is a possibility that this could be true. The significance of this is seen when how I threw the paper planes was taken into account. I threw the planes relatively level, and as such the principles of frontward CG is that when level there is excessive stability (Huguet 7, 1921), which is likely why there was this increase in distance due to this small tilt stability. Although this was found to be not statistically significant, this p-value was small enough to consider this fact and relate it to one of the principles. From this, it would be interesting to consider another experiment with an added factor of level of tilt when thrown to account for the adjustments pilots can make when controlling planes to better align with the principles of flight stability. 
+
+My study did come with its limitations. Firstly, some external factors like wind and my throw consistency could have caused certain variations in the distances the paper-planes traveled. Despite my attempts to minimize these two specific factors (watching for wind and an attempt to throw consistent), it likely wasn't enough to fully get rid of these factors. As such for further experiments, it would be best to do this study in a large warehouse with some kind of automated throwing machine to make these non-factors. On top of this, the sample size likely also was not enough, despite my sample size calculations saying otherwise. From my model checks, specifically on normality, we can see that a few outliers caused my whole dataset to be characterized as not normal and as such one of the assumptions on my model was broken. This is likely why certain p-values, like front paper clip placement, were insignificant. So a future study could do more replications of this to ensure that normality is not broken and that our assumptions are met. Another limitation I found was that my study did not account for the different tilts (upward and downward) that actual airplanes are capable of. From the principles of flight stability, the upward and downward tilt that airplanes are capable of have a certain effect on the planes stability which means that my study did not account for this and only took the position of the CG into account and generalized the findings on stability. In another study, there could potentially be another factor "tilt" that covers this. 
+
+Overall, my findings sufficiently reinforce the importance of CG in flight stability and performance. The significance of rear paper clip placement causing a decrease in flight distance and the insignifcance of the middle paperclip placement aligns with our flight principles that a change (or lack thereof) in weight distribution can alter (or have not effect) on flight stability and thereforce distance traveled. In future experiments, another factor to account for tilt of the paper plane can be added to further align the experiment with these principles and further our understanding on real-world flight stability.  
+
+# **References**
+
+Huguet, L. Airplane Balance. No. NACA-TN-51. 1921.
+
+Niles, Alfred S. "The Design of Modern Airplanes." The Military Engineer 16.88 (1924): 323-327.
+
+Sadraey, M. (2009). Aircraft configuration optimization through optimal longitudinal center of gravity range. In 9th AIAA Aviation Technology, Integration, and Operations Conference (ATIO) and Aircraft Noise and Emissions Reduction Symposium (ANERS) (p. 7024).
